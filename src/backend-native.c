@@ -54,6 +54,9 @@ prepare(odk_backend_t *backend, odk_run_config_t *cfg)
 {
     char *imagesdir, *path, *resourcesdir;
     char *imagedir = NULL;
+    char *version_fn = NULL;
+    const char *odk_version;
+    FILE *version_file;
 
     if ( ! (imagesdir = get_user_path(ODK_USERDIR_ENVS, IMAGES_PATH)) )
         return -1;
@@ -81,11 +84,24 @@ prepare(odk_backend_t *backend, odk_run_config_t *cfg)
     path = mr_sprintf(NULL, "%s/bin:%s", imagedir, getenv("PATH"));
     resourcesdir = mr_sprintf(NULL, "%s/resources", imagedir);
 
+    odk_version = cfg->image_tag;
+    xasprintf(&version_fn, "%s/ODK_VERSION", imagedir);
+    if ( (version_file = fopen(version_fn, "r")) != NULL ) {
+        char buffer[20];
+
+        if ( get_line(version_file, buffer, sizeof(buffer)) != -1 )
+            odk_version = mr_strdup(NULL, buffer);
+
+        fclose(version_file);
+    }
+
     free(imagesdir);
     free(imagedir);
+    free(version_fn);
 
     odk_add_env_var(cfg, "PATH", path, 0);
     odk_add_env_var(cfg, "ODK_RESOURCES_DIR", resourcesdir, 0);
+    odk_add_env_var(cfg, "ODK_VERSION", odk_version, 0);
 
     return 0;
 }

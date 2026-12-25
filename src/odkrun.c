@@ -433,7 +433,9 @@ write_setup_script(odk_run_config_t *cfg, FILE *out)
     fputs("# Install all the Python packages\n", out);
     fprintf(out, "uv pip install 'odk-core[workflows]'\n\n");
     fputs("# Install the non-Python tools\n", out);
-    fprintf(out, "odk install %s\n", targetdir);
+    fprintf(out, "odk install %s\n\n", targetdir);
+    fputs("# Explicitly set the ODK version\n", out);
+    fprintf(out, "echo \"%s\" > %s/ODK_VERSION", cfg->image_tag, targetdir);
 
     free(basedir);
     free(targetdir);
