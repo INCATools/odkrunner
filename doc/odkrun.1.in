@@ -84,8 +84,9 @@ should mostly work.
 .BR -n ", " --native
 Run in the native system rather than in a container. This is
 VERY experimental. This assumes that there is a directory named
-\fI$XDG_DATA_HOME/ontology-development-kit/images/IMAGE\fR
-(where \fIIMAGE\fR is the value of the \fI--image\fR option)
+\fI$XDG_DATA_HOME/ontology-development-kit/images/IMAGE/TAG\fR
+(where \fIIMAGE\fR and \fITAG\fR are the values of the
+\fI--image\fR and \fI--tag\fR options, respectively)
 containing an ODK environment as created by the \fIcreate\fR
 command of the new \fIodkcore\fR project.
 .TP

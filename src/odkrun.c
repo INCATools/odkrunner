@@ -423,7 +423,7 @@ write_setup_script(odk_run_config_t *cfg, FILE *out)
     if ( ! (basedir = get_user_path(ODK_USERDIR_ENVS, "ontology-development-kit/images")) )
         errx(EXIT_FAILURE, "Cannot get path to directory for local environments");
 
-    xasprintf(&targetdir, "%s/%s", basedir, cfg->image_name);
+    xasprintf(&targetdir, "%s/%s/%s", basedir, cfg->image_name, cfg->image_tag);
 
     fputs("#!/bin/sh\n\n", out);
     fputs("# Initialise Python virtual environment\n", out);

@@ -144,10 +144,9 @@ to contain all the tools needed by ODK workflows (unless they are
 already available on the system’s `PATH`), as well as all the
 non-executable resources.
 
-Use the `--native` (`-n`) option to select the native backend. The value
-of the `--image` option is then interpreted as the name of a directory
-within the images directory. The `--tag` option is ignored with this
-backend.
+Use the `--native` (`-n`) option to select the native backend. The
+values of the `--image` and `--tag` options are then interpreted as
+making up the name of a directory within the images directory.
 
 The ODK Runner can generate a shell script that can be used to
 automatically set up a native environment. For example, the following

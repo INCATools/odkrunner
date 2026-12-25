@@ -38,6 +38,7 @@
 
 #include "backend-native.h"
 
+#include <string.h>
 #include <memreg.h>
 #include <xmem.h>
 
@@ -52,13 +53,30 @@ static int
 prepare(odk_backend_t *backend, odk_run_config_t *cfg)
 {
     char *imagesdir, *path, *resourcesdir;
+    char *imagedir = NULL;
 
     if ( ! (imagesdir = get_user_path(ODK_USERDIR_ENVS, IMAGES_PATH)) )
         return -1;
 
-    path = mr_sprintf(NULL, "%s/%s/bin:%s", imagesdir, cfg->image_name, getenv("PATH"));
-    resourcesdir = mr_sprintf(NULL, "%s/%s/resources", imagesdir, cfg->image_name);
+    xasprintf(&imagedir, "%s/%s/%s", imagesdir, cfg->image_name, cfg->image_tag);
+    if ( file_exists(imagedir) == -1 ) {
+        size_t n;
+
+        /*
+         * We used to expect the image directory to be made of only the
+         * image name, without the image tag; for compatibility, if
+         * there is no directory under the name+tag combination, we try
+         * to fall back to a directory named after the image name only.
+         */
+        n = strlen(imagesdir) + strlen(cfg->image_name) + 1;
+        imagedir[n] = '\0';
+    }
+
+    path = mr_sprintf(NULL, "%s/bin:%s", imagedir, getenv("PATH"));
+    resourcesdir = mr_sprintf(NULL, "%s/resources", imagedir);
+
     free(imagesdir);
+    free(imagedir);
 
     odk_add_env_var(cfg, "PATH", path, 0);
     odk_add_env_var(cfg, "ODK_RESOURCES_DIR", resourcesdir, 0);
