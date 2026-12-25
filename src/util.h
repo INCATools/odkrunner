@@ -56,6 +56,9 @@ int
 file_exists(const char *);
 
 int
+directory_exists(const char *);
+
+int
 file_match_exists(const char *, const char *);
 
 long

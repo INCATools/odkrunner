@@ -114,6 +114,31 @@ file_exists(const char *path)
 }
 
 /**
+ * Checks if the specified directory exists.
+ *
+ * @param path The pathname to check.
+ *
+ * @return 0 if the directory exists, -1 otherwise (check errno for details).
+ */
+int
+directory_exists(const char *path)
+{
+    struct stat st;
+    int ret = -1;
+
+    assert(path != NULL);
+
+    if ( stat(path, &st) == 0 ) {
+        if ( S_ISDIR(st.st_mode) )
+            ret = 0;
+        else
+            errno = ENOTDIR;
+    }
+
+    return ret;
+}
+
+/**
  * Checks if a file matching the specified pattern exists.
  *
  * @param directory The directory where to search for the file.

@@ -59,7 +59,7 @@ prepare(odk_backend_t *backend, odk_run_config_t *cfg)
         return -1;
 
     xasprintf(&imagedir, "%s/%s/%s", imagesdir, cfg->image_name, cfg->image_tag);
-    if ( file_exists(imagedir) == -1 ) {
+    if ( directory_exists(imagedir) == -1 ) {
         size_t n;
 
         /*
@@ -70,6 +70,12 @@ prepare(odk_backend_t *backend, odk_run_config_t *cfg)
          */
         n = strlen(imagesdir) + strlen(cfg->image_name) + 1;
         imagedir[n] = '\0';
+
+        if ( directory_exists(imagedir) == -1 ) {
+            free(imagesdir);
+            free(imagedir);
+            return -1;
+        }
     }
 
     path = mr_sprintf(NULL, "%s/bin:%s", imagedir, getenv("PATH"));
