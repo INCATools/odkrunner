@@ -635,11 +635,10 @@ main(int argc, char **argv)
     if ( cfg.oak_cache_directory && share_oaklib_cache(&cfg, cfg.oak_cache_directory) == -1 )
         err(EXIT_FAILURE, "Cannot share OAK cache directory");
 
-    if ( backend.prepare )
-        ret = backend.prepare(&backend, &cfg);
+    if ( backend.prepare && backend.prepare(&backend, &cfg) != 0 )
+        err(EXIT_FAILURE, "Cannot prepare backend");
 
-    if ( ret == 0 )
-        ret = backend.run(&backend, &cfg, &argv[optind]);
+    ret = backend.run(&backend, &cfg, &argv[optind]);
 
     odk_free_config(&cfg);
     backend.close(&backend);
