@@ -435,7 +435,7 @@ write_setup_script(odk_run_config_t *cfg, FILE *out)
     fputs("# Install the non-Python tools\n", out);
     fprintf(out, "odk install %s\n\n", targetdir);
     fputs("# Explicitly set the ODK version\n", out);
-    fprintf(out, "echo \"%s\" > %s/ODK_VERSION", cfg->image_tag, targetdir);
+    fprintf(out, "echo \"%s\" > %s/ODK_VERSION\n", cfg->image_tag, targetdir);
 
     free(basedir);
     free(targetdir);
