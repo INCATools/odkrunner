@@ -116,7 +116,11 @@ run(odk_backend_t *backend, odk_run_config_t *cfg, char **command)
     /* Setting up the environment */
     for ( int j = 0; j < cfg->n_env_vars; j++ ) {
         if ( cfg->env_vars[j].value != NULL )
+#if defined(ODK_RUNNER_MACOS)
+            setenv(cfg->env_vars[j].name, mr_strdup(NULL, cfg->env_vars[j].value), 1);
+#else
             setenv(cfg->env_vars[j].name, cfg->env_vars[j].value, 1);
+#endif
         else
             unsetenv(cfg->env_vars[j].name);
     }

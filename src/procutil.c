@@ -41,6 +41,7 @@
 #include <stdlib.h>
 #include <string.h>
 #include <errno.h>
+#include <err.h>
 
 #if defined(HAVE_SYS_WAIT_H)
 #include <unistd.h>
@@ -66,7 +67,7 @@ spawn_process(char **argv)
 
     if ( (pid = fork()) == 0 ) {
         execvp(argv[0], argv);
-        exit(EXIT_FAILURE);
+        err(EXIT_FAILURE, "Cannot execute command\n");
     } else if ( pid > 0 ) {
         int status;
 
