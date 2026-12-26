@@ -116,11 +116,7 @@ run(odk_backend_t *backend, odk_run_config_t *cfg, char **command)
     /* Setting up the environment */
     for ( int j = 0; j < cfg->n_env_vars; j++ ) {
         if ( cfg->env_vars[j].value != NULL )
-#if defined(ODK_RUNNER_MACOS)
-            setenv(cfg->env_vars[j].name, mr_strdup(NULL, cfg->env_vars[j].value), 1);
-#else
             setenv(cfg->env_vars[j].name, cfg->env_vars[j].value, 1);
-#endif
         else
             unsetenv(cfg->env_vars[j].name);
     }
@@ -130,7 +126,7 @@ run(odk_backend_t *backend, odk_run_config_t *cfg, char **command)
          * with the time command; in seed mode, it must be prefixed with
          * the call to "odk.py seed". */
         char **argv, **cursor;
-        size_t n = 0, i = 0;
+        size_t n = 1, i = 0;
 
         if ( cfg->flags & ODK_FLAG_TIMEDEBUG )
             n += 3;
